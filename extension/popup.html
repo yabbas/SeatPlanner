@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Seat Planner</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header><img src="icons/icon32.png" alt="" width="24" height="24"><b>Seat Planner</b></header>
+
+<section class="actions">
+  <button id="getBtn" class="pri" disabled>Get classes from this page</button>
+  <p id="getHint" class="hint">Checking this page…</p>
+  <div id="lessonBox" hidden>
+    <button id="lessonBtn" class="pri">Lesson start</button>
+    <p class="hint">Check seats as you call the register, and see who to look out for this lesson.</p>
+  </div>
+  <button id="openBtn">Open Seat Planner</button>
+</section>
+
+<section>
+  <h2>Seating codes for student notes</h2>
+  <p class="hint">Write these in a student&rsquo;s notes in GO 4 Schools. Seat Planner reads them every time classes are imported, in every class the student is in. Put names in [square brackets], spelt as in GO 4 Schools. Click an example to copy it.</p>
+  <div id="ref"></div>
+  <label for="try">Check a note</label>
+  <textarea id="try" rows="3" placeholder="Seat away from [Madison Lee, Charlotte Timbers]. Should be sat near the front."></textarea>
+  <div id="out" class="out"></div>
+</section>
+
+<footer><a href="#" id="optLink">Options</a> · <a href="help.html" target="_blank">Help</a><span id="descWrap" hidden> · <a href="#" id="descLink" title="For setting up: copies how this register page is built (no student data)">Describe this register</a></span><span id="copied" class="copied" hidden>Copied</span></footer>
+<script src="assets/notes-codes.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

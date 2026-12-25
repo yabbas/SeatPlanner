@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Seat Planner",
+  "short_name": "Seat Planner",
+  "version": "1.2.0",
+  "description": "Seating plans and a seat-by-seat register for teachers, worked out in your browser. Uses GO 4 Schools or a spreadsheet.",
+  "minimum_chrome_version": "116",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwgoCl6lI+9K4XHVFoHoojo4qtlCV14sQQVhxb1+8drB/gLwvUFmRhEsoNzxJSb/4qJlGb1bnKLMajNOHNf+ok5qETXpab0uj+YInsuqdRn3/1YvEWwr+PandiRPrywPwvp+3ssSj37g2R5bdvMI/1ACAohH8zpbohtzqSbepnmUgc1PL6S2onFB48hUmK5v7qVVeUl6fEo9pyn5RIa9lGQ94JeKprzLl/AnCvWUvTSDrM2gFHhm4MqjmFE/88Xf17NfhMlGtzFziuaSDo1JAk8MvXhN/KzRikhqNZHJ8mBAvAKx9m1HB+fddsUvqucuP+9ltfrOehS3l50v43ipLfQIDAQAB",
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": {
+    "default_title": "Seat Planner",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
+  },
+  "background": { "service_worker": "background.js" },
+  "options_page": "options.html",
+  "permissions": ["activeTab", "scripting", "storage", "unlimitedStorage"],
+  "host_permissions": ["https://*.go4schools.com/*"],
+  "optional_host_permissions": ["https://*/*", "http://localhost/*", "http://127.0.0.1/*"]
+}

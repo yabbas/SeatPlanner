@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Student data never leaves this page: only this site's own files may load, and the page can't send data anywhere. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Seating planner - Seat Planner</title>
+<link rel="stylesheet" href="/assets/app.css">
+</head>
+<body class="loading">
+<header class="sheader">
+  <a class="brandline" href="/"><b>Seat Planner</b> Schools</a>
+  <a class="bigmark" href="/" aria-label="Seat Planner home"><img src="/assets/img/sp-circle.svg" alt="Seat Planner logo" width="70" height="70"></a>
+</header>
+<nav class="sbar" aria-label="Account">
+  <div class="left"><a class="site-only" href="/" aria-label="Back to the main site"><svg width="28" height="16" viewBox="0 0 28 16" fill="none" stroke="#fff" stroke-width="1.6"><path d="M5 5l-3 3 3 3M23 5l3 3-3 3"/><rect x="8" y="3" width="12" height="10" rx="1"/></svg></a></div>
+  <div class="right">
+    <button class="help" id="helpBtn" aria-label="Help" aria-expanded="false"><img src="/assets/img/q-white.svg" alt="" width="20" height="20"></button>
+    <a class="home site-only" href="/" aria-label="Home"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"><path d="M2 10L10 2l8 8"/><path d="M4 8v10h12V8"/><path d="M8 18v-6h4v6"/></svg></a>
+  </div>
+  <div class="helpmenu" id="helpMenu">
+    <a href="#" data-open-extractor>Get classes from GO 4 Schools</a>
+    <a href="#data" data-open-tab="class">Import from another MIS or a spreadsheet</a>
+    <a href="#" data-open-codes>Seating codes for student notes</a>
+    <a href="#" id="dlTemplate2">Download data template</a>
+    <a href="#" id="backupBtn">Back up all data</a>
+    <a href="#" id="restoreLink">Restore from a backup</a>
+    <a href="#" id="wipeLink">Delete all my data from this browser</a>
+    <a class="site-only" href="/#rules">About the rules</a>
+    <a class="site-only" href="/">Main site</a>
+  </div>
+</nav>
+<div class="stripe"><span></span><span></span><span></span></div>
+
+<main class="planner" id="app">
+  <div class="pl-head">
+    <h1>Seating planner</h1>
+    <div class="classpick">
+      <label for="classSel" class="hint">Class</label>
+      <select id="classSel"></select>
+    </div>
+    <div class="actions inline">
+      <button class="btn primary" id="runBtn">Suggest seating</button>
+    </div>
+  </div>
+  <p class="pl-intro">Choose a class, check the room, add anything you know that the data doesn't, then press <b>Suggest seating</b>. Answer the planner's questions to refine it, read the summary, and drag students to make it yours.</p>
+
+  <div class="pl-grid">
+    <aside class="pl-side card" aria-label="Class, room, constraints and rules">
+      <div class="tabs" role="tablist">
+        <button data-tab="class" class="active">Class data</button>
+        <button data-tab="room">Room</button>
+        <button data-tab="cons">Constraints <span class="count" id="consCount">0</span></button>
+        <button data-tab="rules">Rules</button>
+      </div>
+      <div class="tabpane" id="tab-class"></div>
+      <div class="tabpane" id="tab-room" hidden></div>
+      <div class="tabpane" id="tab-cons" hidden></div>
+      <div class="tabpane" id="tab-rules" hidden></div>
+    </aside>
+
+    <section class="pl-main" aria-label="Seating plan">
+      <div class="welcome card" id="welcome">
+        <div class="cb">
+          <h2>Start with your classes</h2>
+          <p>Seat Planner works from the data you already have. Bring in your classes once – they stay in this browser, on this device.</p>
+          <div class="routes">
+            <div class="route">
+              <h3>From GO 4 Schools <span class="tag">recommended</span></h3>
+              <ol>
+                <li class="site-only">Install the Seat Planner browser extension (one-off).</li>
+                <li>In GO 4 Schools, click the green <b>SP</b> button, choose <b>Get classes from this page</b>, then press <b>Extract</b>.</li>
+                <li>Press <b>Send to Seat Planner</b>. Every class arrives with its room, desk numbers and today&rsquo;s seats.</li>
+              </ol>
+              <div class="inline"><button class="btn primary" data-open-extractor>How it works</button><label class="btn filebtn">Open a downloaded file<input type="file" id="fileIn2" multiple accept=".csv,.txt,.tsv,.json"></label></div>
+            </div>
+            <div class="route">
+              <h3>From another MIS or a spreadsheet</h3>
+              <p>Export or copy your class list – names plus whatever you have: behaviour, attendance, prior attainment, grades, PP, SEND, EAL, notes. Paste it into <b>Class data</b> on the left, or open the CSV. Columns are recognised automatically.</p>
+              <div class="inline"><button class="btn" data-open-tab="class">Paste a class list</button><button class="btn link" id="dlTemplate3">Download a template</button></div>
+            </div>
+          </div>
+          <p class="hint">You can also drop exported files anywhere on this page.</p>
+        </div>
+      </div>
+      <div class="questions card" id="qCard">
+        <div class="ch"><span class="qtitle">Questions for you <span class="qbadge" id="qBadge"></span></span><button class="btn link small" id="qToggle">Show all</button></div>
+        <div class="cb" id="questions"></div>
+      </div>
+      <div class="toolbar">
+        <button class="btn primary" id="runBtn2">Suggest seating</button>
+        <button class="btn" id="anotherBtn" title="Search again from a different starting point">Try another version</button>
+        <button class="btn" id="undoBtn" disabled title="Nothing to undo">↶ Undo</button>
+        <select id="savedSel" aria-label="Saved plans"><option>Saved plans</option></select>
+        <span class="sep"></span>
+        <span class="tgroup"><label class="hint" for="colourSel">Colour by</label>
+        <select id="colourSel">
+          <option value="band">Attainment band</option>
+          <option value="beh">Behaviour</option>
+          <option value="att">Attendance</option>
+          <option value="sen">SEND</option>
+          <option value="pp">Pupil premium / looked after</option>
+          <option value="eal">EAL</option>
+          <option value="none">Nothing</option>
+        </select></span>
+        <select id="viewSel" aria-label="Which plan to show">
+          <option value="new">Suggested plan</option>
+          <option value="current">Current plan (from data)</option>
+        </select>
+        <button class="btn" id="printBtn">Print</button>
+        <button class="btn" id="csvBtn">Download CSV</button>
+      </div>
+      <div class="planwrap" id="planwrap">
+        <div class="front">Front of room · board</div>
+        <div class="room" id="room"></div>
+      </div>
+      <div class="legend" id="legend"></div>
+      <div id="issues" class="issues"></div>
+      <div class="summary card" style="margin-top:14px">
+        <div class="ch"><span>Why this plan – summary for you to check</span></div>
+        <div class="cb" id="summary"><p class="hint">Press <b>Suggest seating</b> to create a plan.</p></div>
+      </div>
+    </section>
+
+    <aside class="detail card" id="detail" aria-label="Student details">
+      <div class="ch"><span id="detailTitle">Student details</span></div>
+      <div class="cb" id="detailBody"><p class="hint">Click a student on the plan (or in the class list) to see their data and why they sit where they do. Drag one student onto another seat to swap them.</p></div>
+    </aside>
+  </div>
+  <p class="privacy">Privacy: class data is kept only in this browser on this device. Nothing is uploaded, and this page is not allowed to send data anywhere. Use “Delete this class”, or <i>Help → Delete all my data</i>, to remove it. Backups and copied tables contain student data: keep them on school systems.</p>
+</main>
+<footer class="sfooter" style="margin-top:40px">Copyright <a href="/">Seat Planner</a> (2026)<span class="site-only"> | <a href="/#privacy">Privacy Policy and GDPR</a></span> | Class data never leaves your browser</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="dropzone" aria-hidden="true"><div>Drop GO 4 Schools exports or a CSV to import</div></div>
+<dialog class="dlg" id="extractorDlg" aria-labelledby="extractorTitle">
+  <form method="dialog" class="dlg-x"><button class="btn link" aria-label="Close">×</button></form>
+  <h2 id="extractorTitle">Get your classes from GO 4 Schools</h2>
+  <p>The <b>Seat Planner extension</b> for Chrome and Edge reads your seating plans in GO 4 Schools – in your own logged-in browser – and hands them to Seat Planner. Your seating plans in GO 4 Schools are never changed, and nothing is uploaded anywhere.</p>
+  <ol class="steps">
+    <li class="site-only"><b>Install the extension (one-off).</b> <span id="extInstall">Your school&rsquo;s IT team may already have installed it – look for the green <b>SP</b> button in the toolbar (or in the puzzle-piece menu). If it isn&rsquo;t there, ask them for the Seat Planner extension.</span></li>
+    <li><b>Run it in GO 4 Schools.</b> Log in, open any page, click the green <b>SP</b> button and choose <b>Get classes from this page</b>. Your rooms are ticked and only your own classes are included; change that if you need to, then press <b>Extract</b>. It takes 3–4 seconds per plan.</li>
+    <li><b>Press <i>Send to Seat Planner</i>.</b> Seat Planner opens in a new tab with your classes ready to import. You can also press <i>Download JSON</i> and open that file here.</li>
+  </ol>
+  <p class="hint">The data includes personal information about students. It stays in your browser; if you download the file, keep it on school storage and delete it when you&rsquo;re done.</p>
+</dialog>
+<dialog class="dlg" id="codesDlg" aria-labelledby="codesTitle">
+  <form method="dialog" class="dlg-x"><button class="btn link" aria-label="Close">×</button></form>
+  <h2 id="codesTitle">Seating codes for student notes</h2>
+  <p>Record seating needs once, in each student&rsquo;s notes in GO 4 Schools (or the Notes column of a spreadsheet). Seat Planner reads these short phrases every time a class is imported and turns them into constraints – in every class the student is in.</p>
+  <div id="codesRef"></div>
+  <p class="hint">Put names in square brackets, separated by commas, spelt as in GO 4 Schools. Several codes can go in one note: <code>Seat away from [Madison Lee, Charlotte Timbers]. Should be sat near the front.</code> Anything else in the note is left alone. Click an example to copy it.</p>
+  <label for="codesTry"><b>Check a note</b></label>
+  <textarea id="codesTry" rows="3" placeholder="e.g. Seat away from [Madison Lee]. Should be sat near the front."></textarea>
+  <div id="codesOut" class="codesout"></div>
+</dialog>
+<input type="file" id="restoreIn" accept=".json" hidden>
+<script src="/assets/store.js"></script>
+<script src="/assets/engine.js"></script>
+<script src="/assets/notes-codes.js"></script>
+<script src="/assets/g4s-import.js"></script>
+<script src="/assets/planner.js"></script>
+</body>
+</html>

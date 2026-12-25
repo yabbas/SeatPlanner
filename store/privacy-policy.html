@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seat Planner – privacy policy</title>
+<meta name="claude:search" content="Privacy policy for the Seat Planner browser extension and website, a seating-plan tool for teachers. It explains what class data the tool reads, that everything stays in the teacher's own browser, and how to delete it. A plain, formal single-page policy document.">
+<style>
+/* VOICE: formal, calm – a well-set policy memo
+   IDEA: a printed school policy sheet
+   PICTURE: none; a short boxed summary at the top carries the point
+   COLOUR and TYPE: black on white, one green rule; system sans-serif
+   LAYOUT: one readable column, headings that state their point */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121412);--ink:light-dark(#151815,#e8ebe8);--mute:light-dark(#4c544d,#a9b1aa);--rule:light-dark(#1e8a28,#53b85c);--box:light-dark(#f2f8f3,#1b231c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;overflow-x:clip}
+main{max-width:46rem;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,18px)}
+h1{font-size:clamp(30px,5vw,40px);line-height:1.1;margin:0 0 6px;text-wrap:balance}
+.date{color:var(--mute);margin:0 0 26px;font-size:14.5px}
+.sum{background:var(--box);border-left:4px solid var(--rule);padding:16px 20px;margin:0 0 30px;font-size:17px}
+.sum p{margin:0}
+h2{font-size:20px;line-height:1.3;margin:32px 0 8px}
+ul{padding-left:1.2em}li{margin:4px 0}
+.foot{margin-top:40px;padding-top:14px;border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent);color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>Seat Planner – privacy policy</h1>
+<p class="date">Applies to the Seat Planner browser extension and the Seat Planner website. Last updated 11 December 2026.</p>
+
+<div class="sum"><p><b>In short:</b> Seat Planner does not collect, upload, sell or share any data. Everything it reads stays in the browser on the device where you use it, and you can delete it at any time.</p></div>
+
+<h2>What Seat Planner is</h2>
+<p>Seat Planner helps teachers make classroom seating plans. It runs entirely in the teacher's web browser, as a browser extension or as a web page. It has no server, no user accounts and no analytics.</p>
+
+<h2>The data it works with is the data you choose to open</h2>
+<p>Seat Planner only handles information that a teacher deliberately imports:</p>
+<ul>
+<li><b>From GO 4 Schools</b>, when the teacher presses <i>Get classes from this page</i> and then <i>Extract</i>. It reads the seating plan pages the teacher can already see, using the teacher's own logged-in session.</li>
+<li><b>From a GO 4 Schools register</b>, when the teacher presses <i>Lesson start</i> on a register page. It reads the class list and marks on that page, the lesson and room from the teacher's timetable, and, only if the teacher presses <i>Load behaviour</i>, the class's behaviour events from the last 28 days.</li>
+<li><b>From a spreadsheet or file</b> that the teacher opens in Seat Planner.</li>
+</ul>
+<p>This can include:</p>
+<ul>
+<li>students' names and student numbers;</li>
+<li>gender;</li>
+<li>attainment, behaviour and attendance figures;</li>
+<li>pupil premium, SEND, EAL and looked-after indicators;</li>
+<li>the text of student notes fields, which Seat Planner reads for seating needs such as "Seat away from [name]".</li>
+</ul>
+<p>It also keeps the rooms, seating plans and preferences the teacher makes.</p>
+<p>Seat Planner never writes seating plans or any other data back to GO 4 Schools. The one exception is the register: when the teacher presses <i>Fill in the GO 4 Schools register</i>, it puts the marks they chose into the register form on their screen. Nothing is saved until the teacher checks the marks and presses GO 4 Schools' own Save button.</p>
+<p>To read behaviour events, Seat Planner uses the teacher's own logged-in GO 4 Schools session inside the GO 4 Schools tab. It never stores, copies or sends the teacher's login details.</p>
+
+<h2>Everything is stored on the teacher's own device</h2>
+<ul>
+<li><b>Class data and seating plans</b> are kept in the browser's own storage (IndexedDB) on that device. For the extension, that's the extension's private storage; for the website, it's the website's storage in that browser.</li>
+<li><b>Lesson start</b> keeps the marks and any loaded behaviour events in that browser tab's session storage, which the browser clears when the tab is closed. In the extension's own storage it also remembers the teacher's display choices, which seating plan was chosen for each lesson, and which students the teacher has ticked as "caught up" after an absence. Those ticks are kept by GO 4 Schools student ID, with no names.</li>
+<li><b>Extension settings</b> (where classes open, and an optional website address) are kept in the browser's settings storage. If you use browser sync, your browser provider may sync them to your other devices. They contain no student data.</li>
+<li><b>Data passes only between tabs in the same browser.</b> Classes go from the GO 4 Schools tab to Seat Planner without passing through any server.</li>
+</ul>
+
+<h2>Nothing is sent anywhere</h2>
+<ul>
+<li>No data is sent to the developer or to anyone else.</li>
+<li>There are no analytics, adverts, trackers or third-party services.</li>
+<li>No code is loaded from the internet.</li>
+<li>The planner page's security policy blocks all network connections, so it cannot send class data even by mistake.</li>
+<li>If you use the website version, the web server that hosts it may keep ordinary access logs (such as IP address and time), as any website does. Class data never reaches it.</li>
+</ul>
+
+<h2>How long data is kept, and how to delete it</h2>
+<p>Data stays until you delete it. To delete it:</p>
+<ul>
+<li>Delete one class with <i>Delete this class</i>.</li>
+<li>Delete everything with <i>Help → Delete all data</i>.</li>
+<li>Remove the extension: this deletes all of its data.</li>
+<li>Clear the website's data in your browser settings.</li>
+</ul>
+<p>Backup files that you choose to save are ordinary files on your device. Keep them as carefully as any other file containing student information.</p>
+
+<h2>Schools stay in control of their data</h2>
+<p>The school remains the data controller for its students' information. Seat Planner processes that information only on the teacher's device and under the teacher's control. Use it in line with your school's data protection policy, as you would any other copy of student data.</p>
+
+<h2>Who it is for</h2>
+<p>Seat Planner is designed for school staff. It is not intended for use by students.</p>
+
+<h2>Changes</h2>
+<p>If this policy changes, the new version will be published at this address with a new date.</p>
+
+<p class="foot">Seat Planner is an independent tool. It is not made by, affiliated with or endorsed by GO 4 Schools. For questions about this policy, use the contact details on the extension's store listing.</p>
+</main>
+</body>
+</html>

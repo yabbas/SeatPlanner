@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Lesson start – Seat Planner</title>
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body class="loading">
+<div id="sensBanner" class="sensbanner" hidden>Sensitive information is showing – <button id="sensHide">Hide now</button></div>
+<header>
+  <div class="title">
+    <h1 id="lessonTitle">Lesson start</h1>
+    <p id="lessonSub" class="sub"></p>
+  </div>
+  <div class="hdtools">
+    <label class="hint" for="planSel">Seating</label>
+    <select id="planSel" aria-label="Which seating plan to show"></select>
+    <button id="sensBtn" class="btn" aria-pressed="false" title="Show sensitive information for 30 seconds (S)">Show sensitive info</button>
+    <button id="projBtn" class="btn" aria-pressed="false" title="Names and marks only – safe to project (P)">Projector-safe</button>
+  </div>
+</header>
+
+<main>
+  <section class="roomwrap">
+    <p id="moveBanner" class="movebanner" hidden></p>
+    <div class="front">Front of room · board</div>
+    <div id="room" class="room" aria-label="Classroom seats – click a student to mark them here"></div>
+    <div id="unplaced" class="unplaced"></div>
+    <p class="hint howto">Click a student to mark them <b>here</b>. Click again (or right-click / long-press) for Late, Absent, other marks, or <i>Sitting elsewhere</i>.</p>
+  </section>
+
+  <aside>
+    <section class="panel">
+      <h2>Register</h2>
+      <div class="progress"><div id="progBar"></div></div>
+      <p id="progText" class="hint"></p>
+      <div class="actions">
+        <button id="restAbsent" class="btn">Mark everyone else absent</button>
+        <button id="fillBtn" class="btn pri">Fill in the GO 4 Schools register</button>
+      </div>
+      <div id="fillOut" class="fillout" aria-live="polite"></div>
+    </section>
+
+    <section class="panel" id="knowPanel">
+      <h2>Know this lesson</h2>
+      <div class="views">
+        <label><input type="checkbox" data-view="today"> Earlier lessons today</label>
+        <label><input type="checkbox" data-view="lates"> Lates to this class (2 weeks)</label>
+        <label><input type="checkbox" data-view="missed"> Missed last lesson</label>
+        <label><input type="checkbox" data-view="behaviour"> Behaviour (today, and this class)</label>
+      </div>
+      <div class="bhload"><button id="bhBtn" class="btn">Load behaviour</button> <span id="bhNote" class="hint" aria-live="polite"></span></div>
+      <ul id="alerts" class="alerts"></ul>
+    </section>
+
+    <section class="panel key">
+      <h2>Key</h2>
+      <p class="hint"><span class="dot present"></span> present <span class="dot late"></span> late <span class="dot absent"></span> absent <span class="dot away"></span> off-site <span class="dot none"></span> no mark – earlier lessons today, oldest first (AM first).</p>
+      <p class="hint"><span class="tag lt">L×2</span> late to this class in the last 2 weeks · <span class="tag mi">catch-up</span> missed this class's last lesson · <span class="tag bh">+1 −2</span> positive / negative behaviour events today (once loaded).</p>
+      <p class="hint" id="sourceNote"></p>
+    </section>
+  </aside>
+</main>
+
+<div id="menu" class="menu" role="dialog" aria-label="Mark" hidden></div>
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script src="../assets/engine.js"></script>
+<script src="../assets/store.js"></script>
+<script src="lesson.js"></script>
+</body>
+</html>

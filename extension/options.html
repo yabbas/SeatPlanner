@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Seat Planner extension – options</title>
+<link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<main>
+  <h1>Seat Planner extension</h1>
+  <p>Reads your seating plans in GO 4 Schools (read-only) and opens them in Seat Planner. Nothing is uploaded: the data only moves between tabs in this browser.</p>
+
+  <section id="where">
+  <h2>Where should classes open?</h2>
+  <label class="opt"><input type="radio" name="target" value="builtin"> <b>Seat Planner in this extension</b> (recommended) – works without any website; your classes are kept in this browser.</label>
+  <div id="hostedOpt">
+  <label class="opt"><input type="radio" name="target" value="hosted"> <b>A Seat Planner website</b> at
+    <input type="url" id="url" spellcheck="false" placeholder="https://seatplanner.yourschool.org/" aria-label="Seat Planner website address"></label>
+  <p><button id="save">Save</button> <span class="hint" id="msg"></span></p>
+  <p class="hint">The extension and the website keep separate copies of your classes. To move them, use <i>Help → Back up all data</i> in one and <i>Restore from a backup</i> in the other.</p>
+  </div>
+  </section>
+
+  <h2>Your data</h2>
+  <p class="hint">Classes saved in the extension&rsquo;s own Seat Planner are deleted if the extension is removed. Back them up from Seat Planner&rsquo;s Help menu now and then.</p>
+
+  <section id="testing">
+  <h2>Testing mode</h2>
+  <label><input type="checkbox" id="test"> Also run on the mock GO 4 Schools at <code id="mock"></code></label>
+  <p class="hint">For developers only. Turn it on to test with the mock GO 4 Schools server described in <code>test/README.md</code>; it asks for permission to use localhost.</p>
+  </section>
+</main>
+<script src="config.js"></script>
+<script src="options.js"></script>
+</body>
+</html>

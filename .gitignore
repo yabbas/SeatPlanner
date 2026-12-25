@@ -1,0 +1,19 @@
+# Rebex Tiny Web Server (third-party, local testing only)
+RebexTinyWebServer*
+
+# Certificates and private keys
+*.pfx
+*.cer
+*.key
+*.pem
+
+# Real student exports - never commit
+wwwroot/data/
+seating-plans-*.json
+seating-plans-*.csv
+room-layouts-*.csv
+
+# Build output and local settings
+*.zip
+.claude/
+__pycache__/

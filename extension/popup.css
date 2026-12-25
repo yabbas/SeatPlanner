@@ -1,0 +1,25 @@
+body { width: 400px; margin: 0; font: 13.5px/1.45 "Segoe UI", system-ui, sans-serif; color: #212529; background: #fff; }
+header { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #1e8a28; color: #fff; font-size: 15px; }
+header img { border-radius: 50%; background: #fff; }
+section { padding: 10px 14px; border-bottom: 1px solid #e9ecef; }
+.actions button { display: block; width: 100%; margin: 0 0 6px; padding: 8px 10px; font: inherit; border-radius: 5px; border: 1px solid #ced4da; background: #fff; cursor: pointer; }
+.actions button.pri { background: #1e8a28; border-color: #1e8a28; color: #fff; font-weight: 600; }
+.actions button:disabled { opacity: .5; cursor: default; }
+h2 { font-size: 14px; margin: 0 0 4px; }
+.hint { color: #6c757d; font-size: 12.5px; margin: 0 0 8px; }
+table.codes { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 4px 0 10px; }
+table.codes th, table.codes td { text-align: left; vertical-align: top; padding: 4px 6px; border-bottom: 1px solid #f0f0f0; }
+table.codes th { background: #f6f6f6; font-weight: 600; }
+table.codes td:first-child { width: 34%; }
+code.ex { display: inline-block; margin: 1px 3px 2px 0; padding: 1px 5px; background: #f1f6f1; border: 1px solid #d5e6d5; border-radius: 4px; cursor: copy; font: 12px/1.4 Consolas, monospace; }
+code.ex:hover { background: #e3f4e3; }
+label { font-weight: 600; display: block; margin-top: 4px; }
+textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 6px 8px; border: 1px solid #ced4da; border-radius: 4px; margin-top: 4px; resize: vertical; }
+.out ul { margin: 6px 0 0; padding-left: 18px; }
+.out .ok { color: #1e7d27; }
+.out .warn { color: #8a5a00; }
+footer { padding: 8px 14px; font-size: 12.5px; position: relative; }
+footer a { color: #1e8a28; }
+.copied { position: absolute; right: 14px; color: #1e7d27; font-weight: 600; }
+html, body { overflow-x: hidden; }
+#lessonBox { margin-bottom: 10px; } #lessonBox .pri { background: #1e5fd0; border-color: #1e5fd0; }
